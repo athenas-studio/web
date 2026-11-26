@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="es" class="pagina-rutinas">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rutinas · Registro de gimnasio sin cuentas ni anuncios</title>
+  <meta name="description" content="Rutinas es un registro de gimnasio pensado para usarlo entre serie y serie: abres, entrenas y apuntas cada serie en un toque. Sin cuentas y sin anuncios. Para iPhone y Android.">
+  <link rel="canonical" href="https://athena-s.net/rutinas/">
+  <meta name="theme-color" content="#0C0C0E">
+  <meta name="apple-itunes-app" content="app-id=6762484338">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://athena-s.net/rutinas/">
+  <meta property="og:title" content="Rutinas · Tu entreno, sin distracciones">
+  <meta property="og:description" content="Registro de gimnasio para iPhone y Android. Sin cuentas y sin anuncios.">
+  <meta property="og:image" content="https://athena-s.net/img/compartir-rutinas.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Athenas Studio">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preload" href="../fuentes/inter-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../estilos.css">
+  <link rel="stylesheet" href="rutinas.css">
+  <script src="../web.js" defer></script>
+  <script src="rutinas.js" defer></script>
+</head>
+<body>
+
+  <!-- Como un modal a pantalla completa: sólo el botón de cerrar, siempre a mano (y Escape) -->
+  <a class="cerrar" href="../#rutinas" aria-label="Cerrar y volver a Athenas Studio" data-cerrar>
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+  </a>
+
+  <main>
+    <!-- La misma sección de la portada, igual por dentro (así no se ve doble al pasar de
+         una página a otra) y a pantalla completa: la transición hace crecer el oro y mueve
+         el texto, los móviles y la estatua desde donde estaban -->
+    <section class="rutinas" aria-labelledby="rutinas-titulo" data-seccion="rutinas_arriba">
+      <div class="rutinas-fondo" aria-hidden="true"></div>
+      <img class="rutinas-estatua" src="../img/atenea-lanza-clara.webp" alt="" aria-hidden="true">
+
+      <div class="rutinas-texto">
+        <div class="app-marca">
+          <img src="../img/rutinas-icono.webp" alt="" width="64" height="64">
+          <div>
+            <p class="app-nombre">Rutinas</p>
+            <p class="app-tipo">Registro de gimnasio · iPhone y Android</p>
+          </div>
+        </div>
+
+        <h1 class="rutinas-titulo" id="rutinas-titulo">
+          Tu entreno<br><span>sin distracciones</span>
+        </h1>
+
+        <p class="rutinas-entrada">
+          Pensada para usarla entre serie y serie: abres, entrenas y apuntas cada
+          serie en un toque.
+        </p>
+
+        <ul class="rutinas-lista">
+          <li>Cada serie te enseña lo que hiciste la vez anterior.</li>
+          <li>Marcas la serie y el descanso arranca solo.</li>
+          <li>Al terminar, tus récords nuevos y tu racha.</li>
+        </ul>
+
+        <p class="rutinas-sello">
+          <img src="../img/laurel-izq.webp" alt="" aria-hidden="true" width="53" height="100">
+          <span>Sin cuentas<br>Sin anuncios</span>
+          <img src="../img/laurel-dcha.webp" alt="" aria-hidden="true" width="53" height="100">
+        </p>
+
+        <div class="tiendas">
+          <a class="tienda" data-tienda="app_store" href="https://apps.apple.com/app/id6762484338" target="_blank" rel="noopener">
+            <img src="../img/tienda-app-store.svg" alt="Descárgala en el App Store" width="120" height="40">
+          </a>
+          <a class="tienda" data-tienda="google_play" href="https://play.google.com/store/apps/details?id=com.rezi.rutinas" target="_blank" rel="noopener">
+            <img src="../img/tienda-google-play.png" alt="Disponible en Google Play" width="564" height="168">
+          </a>
+        </div>
+
+        <!-- El mismo enlace que en la portada; aquí baja al paso a paso -->
+        <a class="rutinas-mas" href="#por-dentro">Ver la app por dentro</a>
+      </div>
+
+      <div class="rutinas-moviles" role="group" aria-label="Pantallas de Rutinas">
+        <div class="movil movil-izq iphone"><span class="iphone-barra" aria-hidden="true">18:30</span><img src="../img/rutinas-set.webp" alt="Registrando una serie de press de banca: 80 kg y 6 repeticiones" width="603" height="1311"></div>
+        <div class="movil movil-der iphone"><span class="iphone-barra" aria-hidden="true">18:30</span><img src="../img/rutinas-progress.webp" alt="Progreso: 11 semanas seguidas entrenando y los récords" width="603" height="1311"></div>
+        <div class="movil movil-centro iphone oscura"><span class="iphone-barra" aria-hidden="true">18:30</span><img src="../img/rutinas-summary.webp" alt="Entreno completado: 38 minutos, 21 series y 2 récords" width="603" height="1311" fetchpriority="high"></div>
+      </div>
+    </section>
+
+    <!-- Por dentro, paso a paso: al bajar, la tira se mueve en horizontal.
+         Titulares y textos, de la ficha de la tienda (rutinas/app-preview/listing/es.md
+         y shared/copy.js). -->
+    <section class="recorrido" id="por-dentro" tabindex="-1" aria-label="Rutinas por dentro" style="--pasos: 7">
+      <div class="recorrido-marco">
+        <ol class="recorrido-pista">
+          <li class="paso" style="--i: 0" data-seccion="paso_1_registra">
+            <div class="paso-texto">
+              <h2 class="paso-titulo">Registra<br><span>cada serie</span></h2>
+              <p>Cada serie te enseña lo que hiciste la vez anterior. Ajusta kilos y repeticiones con&nbsp;−&nbsp;y&nbsp;+, o escríbelos.</p>
+            </div>
+            <div class="paso-movil iphone"><span class="iphone-barra" aria-hidden="true">18:30</span><img src="../img/rutinas-set.webp" alt="Registro del press de banca: serie 3 de 4 con 80 kg y 6 repeticiones, junto a lo que hiciste la vez anterior." width="603" height="1311" loading="lazy"></div>
+          </li>
+          <li class="paso" style="--i: 1" data-seccion="paso_2_descanso">
+            <div class="paso-texto">
+              <h2 class="paso-titulo">El descanso<br><span>va solo</span></h2>
+              <p>Marca la serie y el descanso arranca solo. Con el móvil bloqueado, el aviso te deja saltarlo o marcar la serie sin abrir la app.</p>
+            </div>
+            <div class="paso-movil iphone"><span class="iphone-barra" aria-hidden="true">18:30</span><img src="../img/rutinas-rest.webp" alt="Descanso con cuenta atrás, −15 s y +15 s, y el botón de saltar." width="603" height="1311" loading="lazy"></div>
+          </li>
+          <li class="paso" style="--i: 2" data-seccion="paso_3_records">
+            <div class="paso-texto">
+              <h2 class="paso-titulo">Rompe<br><span>tus récords</span></h2>
+              <p>Al terminar, el resumen con tus récords nuevos, listo para compartir.</p>
+            </div>
+            <div class="paso-movil iphone oscura"><span class="iphone-barra" aria-hidden="true">18:30</span><img src="../img/rutinas-summary.webp" alt="Resumen al terminar el entreno de empuje: dos récords nuevos, en press de banca y press militar." width="603" height="1311" loading="lazy"></div>
+          </li>
+          <li class="paso" style="--i: 3" data-seccion="paso_4_progreso">
+            <div class="paso-texto">
+              <h2 class="paso-titulo">Mira cómo<br><span>progresas</span></h2>
+              <p>Tu racha y tu constancia de las últimas 8 semanas, y un calendario con todas tus sesiones.</p>
+            </div>
+            <div class="paso-movil iphone"><span class="iphone-barra" aria-hidden="true">18:30</span><img src="../img/rutinas-progress.webp" alt="Progreso: 11 semanas seguidas entrenando y los récords de cada ejercicio." width="603" height="1311" loading="lazy"></div>
+          </li>
+          <li class="paso" style="--i: 4" data-seccion="paso_5_analiza">
+            <div class="paso-texto">
+              <h2 class="paso-titulo">Analiza<br><span>tus entrenos</span></h2>
+              <p>Los kilos movidos las últimas 6 veces y cada ejercicio comparado con la vez anterior.</p>
+            </div>
+            <div class="paso-movil iphone oscura"><span class="iphone-barra" aria-hidden="true">18:30</span><img src="../img/rutinas-session.webp" alt="Sesión de piernas: kilos movidos las últimas 6 veces y cada ejercicio comparado con la vez anterior." width="603" height="1311" loading="lazy"></div>
+          </li>
+          <li class="paso" style="--i: 5" data-seccion="paso_6_planifica">
+            <div class="paso-texto">
+              <h2 class="paso-titulo">Planifica<br><span>tus rutinas</span></h2>
+              <p>Programas completos y plantillas para empezar en segundos, o tus propias rutinas.</p>
+            </div>
+            <div class="paso-movil iphone"><span class="iphone-barra" aria-hidden="true">18:30</span><img src="../img/rutinas-routines.webp" alt="Tus rutinas con sus días de la semana: piernas, empuje, tirón y torso." width="603" height="1311" loading="lazy"></div>
+          </li>
+          <li class="paso" style="--i: 6" data-seccion="paso_7_temas">
+            <div class="paso-texto">
+              <h2 class="paso-titulo">Hazla<br><span>tuya</span></h2>
+              <p>Tema claro u oscuro, tres de color y 12 más con Premium.</p>
+            </div>
+            <div class="paso-movil iphone oscura"><span class="iphone-barra" aria-hidden="true">18:30</span><img src="../img/rutinas-home-lila.webp" alt="Inicio con el tema lila: el entreno de empuje de hoy y la semana." width="603" height="1311" loading="lazy"></div>
+          </li>
+        </ol>
+        <div class="recorrido-barra" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <!-- El final: lo que la hace distinta y las tiendas -->
+    <section class="rutinas-fin" aria-labelledby="fin-titulo" data-seccion="rutinas_final">
+      <p class="rutinas-sello">
+        <img src="../img/laurel-izq.webp" alt="" aria-hidden="true" width="53" height="100">
+        <span id="fin-titulo">Sin cuentas<br>Sin anuncios</span>
+        <img src="../img/laurel-dcha.webp" alt="" aria-hidden="true" width="53" height="100">
+      </p>
+      <p class="rutinas-fin-texto">
+        Sin cuentas ni contraseñas: abres la app y entrenas. Tus entrenos se guardan
+        en tu móvil, y la app funciona sin conexión.
+      </p>
+      <div class="tiendas">
+        <a class="tienda" data-tienda="app_store" href="https://apps.apple.com/app/id6762484338" target="_blank" rel="noopener">
+          <img src="../img/tienda-app-store.svg" alt="Descárgala en el App Store" width="120" height="40">
+        </a>
+        <a class="tienda" data-tienda="google_play" href="https://play.google.com/store/apps/details?id=com.rezi.rutinas" target="_blank" rel="noopener">
+          <img src="../img/tienda-google-play.png" alt="Disponible en Google Play" width="564" height="168">
+        </a>
+      </div>
+      <a class="rutinas-volver" href="../#rutinas" data-cerrar>Volver a Athenas Studio</a>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <img class="pie-busto" src="../img/busto-icono.webp" alt="" width="56" height="56">
+    <p class="pie-marca">Athenas Studio</p>
+    <div class="pie-columnas">
+      <div>
+        <p class="pie-titulo">Rutinas</p>
+        <a href="privacidad/">Privacidad</a>
+        <a href="terminos/">Términos</a>
+      </div>
+      <div>
+        <p class="pie-titulo">Contacto</p>
+        <a href="mailto:appsbyrezi@gmail.com">appsbyrezi@gmail.com</a>
+      </div>
+      <div>
+        <p class="pie-titulo">Esta web</p>
+        <a href="../legal/">Aviso legal y privacidad</a>
+        <button type="button" class="pie-enlace" data-abrir-cookies>Cookies</button>
+      </div>
+    </div>
+    <p class="pie-nota">
+      Mide las visitas con PostHog (servidores en la UE). Sólo usa cookies si las aceptas.
+    </p>
+    <p class="pie-nota">© 2026 Athenas Studio</p>
+    <!-- Las líneas que piden Apple y Google al usar sus distintivos -->
+    <p class="pie-marcas">
+      Apple y el logotipo de Apple son marcas comerciales de Apple Inc., registradas en EE. UU. y en otros
+      países y regiones. App Store es una marca de servicio de Apple Inc. Google Play y el logotipo de
+      Google Play son marcas de Google LLC.
+    </p>
+  </footer>
+
+</body>
+</html>

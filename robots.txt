@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://athena-s.net/sitemap.xml

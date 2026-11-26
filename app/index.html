@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es" class="pagina-app">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rutinas · Abriendo la tienda</title>
+  <!-- Enlace de paso para los anuncios: no es una página para buscadores -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0C0C0E">
+  <link rel="icon" href="../favicon.png" type="image/png">
+  <link rel="stylesheet" href="../estilos.css">
+  <style>
+    /* Un salto, no una página: sin la transición entre páginas de estilos.css */
+    @view-transition { navigation: none; }
+    .pagina-app body {
+      min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 20px;
+      padding: 32px var(--margen); text-align: center;
+      background: url("../img/marmol-negro.webp") center / cover var(--marmol-negro); color: var(--marmol);
+    }
+    .pagina-app body > img { width: 72px; height: 72px; border-radius: 22.5%; box-shadow: 0 6px 18px rgba(60, 40, 0, .25); }
+    .pagina-app h1 { font: 700 22px/1.2 var(--serif); letter-spacing: .06em; }
+    .pagina-app .tiendas { justify-content: center; margin-top: 4px; }
+  </style>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <img src="../img/rutinas-icono.webp" alt="" width="72" height="72">
+  <h1>Abriendo la tienda…</h1>
+  <!-- Por si no se abre sola (sin JavaScript, o si el navegador la bloquea) -->
+  <div class="tiendas">
+    <a class="tienda" href="https://apps.apple.com/app/id6762484338">
+      <img src="../img/tienda-app-store.svg" alt="Descárgala en el App Store" width="120" height="40">
+    </a>
+    <a class="tienda" href="https://play.google.com/store/apps/details?id=com.rezi.rutinas">
+      <img src="../img/tienda-google-play.png" alt="Disponible en Google Play" width="564" height="168">
+    </a>
+  </div>
+</body>
+</html>

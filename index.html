@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Athenas Studio · Apps y juegos</title>
+  <meta name="description" content="Estudio pequeño de apps y juegos para el móvil. Rutinas, el registro de gimnasio sin cuentas ni anuncios, y el primer juego, que estoy eligiendo.">
+  <link rel="canonical" href="https://athena-s.net/">
+  <meta name="theme-color" content="#23264A">
+  <meta name="apple-itunes-app" content="app-id=6762484338">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://athena-s.net/">
+  <meta property="og:title" content="Athenas Studio">
+  <meta property="og:description" content="Apps y juegos para el móvil. Rutinas ya está en la tienda; el primer juego, lo eliges tú.">
+  <meta property="og:image" content="https://athena-s.net/img/compartir.jpg">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Athenas Studio">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fuentes/cinzel-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="web.js" defer></script>
+</head>
+<body>
+
+  <!-- Arriba, la barra a lo ancho; al bajar, la píldora flotante del menú de Rutinas -->
+  <header class="cabecera">
+    <div class="cabecera-barra">
+      <a class="cabecera-marca" href="#inicio" aria-label="Athenas Studio, inicio">
+        <img src="img/busto-icono.webp" alt="" width="40" height="40">
+      </a>
+      <nav class="cabecera-nav" aria-label="Secciones">
+        <a href="#rutinas">Rutinas</a>
+        <a href="#juegos">Juegos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Portada: la marca del estudio -->
+    <section class="portada" id="inicio" tabindex="-1" data-seccion="portada">
+      <div class="centinela" aria-hidden="true"></div>
+      <!-- La inscripción detrás y el busto delante, en la misma celda de la rejilla -->
+      <div class="portada-escena">
+        <h1 class="lema">
+          <span class="lema-nombre">Athenas</span>
+          <span class="lema-studio">Studio</span>
+        </h1>
+        <figure class="portada-busto">
+          <img src="img/busto.webp" srcset="img/busto-600.webp 600w, img/busto.webp 1000w" sizes="(max-width: 640px) 100vw, 640px" alt="Busto de Atenea en mármol con casco corintio" width="1000" height="1000" fetchpriority="high">
+        </figure>
+      </div>
+      <div class="portada-texto">
+        <p class="portada-entrada">
+          Apps y juegos para el móvil, hechos con calma en España.
+          La primera app ya está en la tienda; el primer juego lo estoy eligiendo.
+        </p>
+        <div class="portada-botones">
+          <a class="boton boton-oro" href="#rutinas">Conoce Rutinas</a>
+          <a class="boton boton-linea" href="#juegos">Vota el juego</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rutinas: la app que hay que vender -->
+    <section class="rutinas" id="rutinas" tabindex="-1" aria-labelledby="rutinas-titulo" data-seccion="rutinas">
+      <div class="rutinas-fondo" aria-hidden="true"></div>
+      <img class="rutinas-estatua" src="img/atenea-lanza-clara.webp" alt="" aria-hidden="true" loading="lazy">
+
+      <div class="rutinas-texto">
+        <div class="app-marca">
+          <img src="img/rutinas-icono.webp" alt="" width="64" height="64">
+          <div>
+            <p class="app-nombre">Rutinas</p>
+            <p class="app-tipo">Registro de gimnasio · iPhone y Android</p>
+          </div>
+        </div>
+
+        <h2 class="rutinas-titulo" id="rutinas-titulo">
+          Tu entreno<br><span>sin distracciones</span>
+        </h2>
+
+        <p class="rutinas-entrada">
+          Pensada para usarla entre serie y serie: abres, entrenas y apuntas cada
+          serie en un toque.
+        </p>
+
+        <ul class="rutinas-lista">
+          <li>Cada serie te enseña lo que hiciste la vez anterior.</li>
+          <li>Marcas la serie y el descanso arranca solo.</li>
+          <li>Al terminar, tus récords nuevos y tu racha.</li>
+        </ul>
+
+        <p class="rutinas-sello">
+          <img src="img/laurel-izq.webp" alt="" aria-hidden="true" width="53" height="100">
+          <span>Sin cuentas<br>Sin anuncios</span>
+          <img src="img/laurel-dcha.webp" alt="" aria-hidden="true" width="53" height="100">
+        </p>
+
+        <div class="tiendas">
+          <a class="tienda" data-tienda="app_store" href="https://apps.apple.com/app/id6762484338" target="_blank" rel="noopener">
+            <img src="img/tienda-app-store.svg" alt="Descárgala en el App Store" width="120" height="40">
+          </a>
+          <a class="tienda" data-tienda="google_play" href="https://play.google.com/store/apps/details?id=com.rezi.rutinas" target="_blank" rel="noopener">
+            <img src="img/tienda-google-play.png" alt="Disponible en Google Play" width="564" height="168">
+          </a>
+        </div>
+
+        <a class="rutinas-mas" href="rutinas/">Ver la app por dentro</a>
+      </div>
+
+      <!-- Los móviles también abren la página de Rutinas -->
+      <a class="rutinas-moviles" href="rutinas/" tabindex="-1" aria-hidden="true">
+        <div class="movil movil-izq iphone"><span class="iphone-barra" aria-hidden="true">18:30</span><img src="img/rutinas-set.webp" alt="" width="603" height="1311" loading="lazy"></div>
+        <div class="movil movil-der iphone"><span class="iphone-barra" aria-hidden="true">18:30</span><img src="img/rutinas-progress.webp" alt="" width="603" height="1311" loading="lazy"></div>
+        <div class="movil movil-centro iphone oscura"><span class="iphone-barra" aria-hidden="true">18:30</span><img src="img/rutinas-summary.webp" alt="" width="603" height="1311" loading="lazy"></div>
+      </a>
+    </section>
+
+    <!-- Juegos: de momento, la votación -->
+    <section class="juegos" id="juegos" tabindex="-1" aria-labelledby="juegos-titulo" data-seccion="juegos">
+      <h2 class="juegos-titulo" id="juegos-titulo">¿Cuál hago primero?</h2>
+      <p class="juegos-entrada">
+        Estoy probando cuatro ideas de juego. Mira los vídeos y vota la que jugarías tú.
+      </p>
+
+      <ol class="juegos-lista">
+        <li class="juego" data-juego="baraja">
+          <video src="video/baraja.mp4" poster="video/baraja.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <h3>Baraja española</h3>
+          <p>El chinchón de siempre, con comodines que rompen las reglas.</p>
+          <button class="votar" type="button">Votar</button>
+        </li>
+        <li class="juego" data-juego="incremental">
+          <video src="video/incremental.mp4" poster="video/incremental.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <h3>La mina</h3>
+          <p>Partidas de 30 segundos picando roca. Las mejoras, para siempre.</p>
+          <button class="votar" type="button">Votar</button>
+        </li>
+        <li class="juego" data-juego="snake">
+          <video src="video/snake.mp4" poster="video/snake.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <h3>Snake con poderes</h3>
+          <p>El Snake del Nokia, pero cada trozo de la serpiente dispara.</p>
+          <button class="votar" type="button">Votar</button>
+        </li>
+        <li class="juego" data-juego="idle">
+          <video src="video/idle.mp4" poster="video/idle.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <h3>La torre</h3>
+          <p>Una torre que se defiende sola, aunque cierres el juego.</p>
+          <button class="votar" type="button">Votar</button>
+        </li>
+      </ol>
+
+      <p class="juegos-gracias" role="status" aria-live="polite"></p>
+
+      <div class="redes" data-seccion="redes">
+        <p>Cómo avanza, en las redes</p>
+        <ul>
+          <li><a href="https://www.tiktok.com/@athenas__studio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.4 2.1 1.7 3.6 3.9 3.9v3.1c-1.4.1-2.7-.3-3.9-1v6.3c0 3.4-2.7 5.7-5.8 5.7-3.2 0-5.7-2.6-5.4-5.9.3-2.9 2.8-5.1 5.9-4.8v3.2c-1.4-.3-2.8.6-2.9 2-.2 1.5 1 2.6 2.4 2.6 1.5 0 2.5-1.1 2.5-2.7V3z"/></svg>TikTok</a></li>
+          <li><a href="https://www.instagram.com/athenas__studio/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.1a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>Instagram</a></li>
+          <li><a href="https://www.youtube.com/@athenas_studio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>YouTube</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <img class="pie-busto" src="img/busto-icono.webp" alt="" width="56" height="56">
+    <p class="pie-marca">Athenas Studio</p>
+    <div class="pie-columnas">
+      <div>
+        <p class="pie-titulo">Rutinas</p>
+        <a href="rutinas/privacidad/">Privacidad</a>
+        <a href="rutinas/terminos/">Términos</a>
+      </div>
+      <div>
+        <p class="pie-titulo">Contacto</p>
+        <a href="mailto:appsbyrezi@gmail.com">appsbyrezi@gmail.com</a>
+      </div>
+      <div>
+        <p class="pie-titulo">Esta web</p>
+        <a href="legal/">Aviso legal y privacidad</a>
+        <button type="button" class="pie-enlace" data-abrir-cookies>Cookies</button>
+      </div>
+    </div>
+    <p class="pie-nota">
+      Mide las visitas con PostHog (servidores en la UE). Sólo usa cookies si las aceptas.
+    </p>
+    <p class="pie-nota">© 2026 Athenas Studio</p>
+    <!-- Las líneas que piden Apple y Google al usar sus distintivos -->
+    <p class="pie-marcas">
+      Apple y el logotipo de Apple son marcas comerciales de Apple Inc., registradas en EE. UU. y en otros
+      países y regiones. App Store es una marca de servicio de Apple Inc. Google Play y el logotipo de
+      Google Play son marcas de Google LLC.
+    </p>
+  </footer>
+
+</body>
+</html>

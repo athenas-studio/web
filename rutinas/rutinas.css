@@ -1,0 +1,159 @@
+/* Página de Rutinas · athena-s.net/rutinas
+   Se abre como un modal a pantalla completa: el mármol negro de la sección de la portada
+   crece hasta llenar la pantalla (view transition entre páginas, en estilos.css) y, al
+   bajar, la app paso a paso en una tira horizontal sobre ese mismo mármol, que se queda
+   quieto mientras pasan los móviles. Usa las piezas de estilos.css (.rutinas, .iphone,
+   .tiendas, .rutinas-sello, .pie). */
+
+.pagina-rutinas body { background: var(--marmol-negro); color: var(--marmol); }
+/* Aquí no hay píldora abajo: sin el hueco que le deja la portada en el móvil
+   (las animaciones de scroll lo descuentan y el último paso no llegaba al centro) */
+.pagina-rutinas { scroll-padding-bottom: 0; }
+
+/* ── Cerrar ───────────────────────────────────────────── */
+.cerrar {
+  position: fixed; z-index: 20;
+  top: max(16px, env(safe-area-inset-top)); right: var(--margen);
+  display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
+  background: rgba(22, 22, 26, .55); color: var(--marmol);
+  border: 1px solid rgba(236, 234, 241, .16);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+  transition: scale .15s ease, background-color .15s ease, border-color .15s ease;
+}
+.cerrar:hover { background: rgba(40, 40, 46, .7); border-color: rgba(230, 200, 115, .5); color: var(--oro); }
+.cerrar:active { scale: .94; }
+
+/* ── Portada de la página: la sección de la web, a pantalla completa ── */
+.pagina-rutinas .rutinas { min-height: 100svh; }
+/* Aquí no viene de la portada azul: sin el fundido de arriba, y abajo se funde con el negro */
+.pagina-rutinas .rutinas-fondo {
+  background:
+    linear-gradient(0deg, var(--marmol-negro), rgba(12, 12, 14, 0) 160px),
+    var(--sombra-texto),
+    url("../img/marmol-negro.webp") center / cover var(--marmol-negro);
+}
+/* Aquí los móviles ya llegan abiertos: sin el abanico de la portada */
+.pagina-rutinas .movil { animation: none; }
+
+/* ── Por dentro, paso a paso ──────────────────────────────
+   Por defecto (sin scroll-driven animations, o con menos movimiento), un paso
+   debajo de otro. Con ellas, abajo: la tira se queda fija y se mueve en horizontal. */
+/* En vertical el recorrido es muy alto y el mármol saldría enorme: negro, con un resplandor */
+.recorrido { background: radial-gradient(60% 40% at 70% 50%, rgba(230, 200, 115, .07), transparent), var(--marmol-negro); }
+.recorrido-pista { list-style: none; margin: 0; padding: 0; }
+.paso {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  gap: clamp(28px, 6vw, 96px);
+  max-width: var(--ancho); margin-inline: auto;
+  padding: clamp(48px, 8vw, 96px) var(--margen);
+}
+.paso-texto { justify-self: end; max-width: 30rem; }
+.paso-titulo {
+  font: 700 clamp(34px, 4.6vw, 60px)/1.08 var(--serif); letter-spacing: .01em; color: var(--oro);
+}
+.paso-titulo span { color: inherit; }
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .paso-titulo {
+    background: var(--oro-luz); -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+}
+.paso-texto p { margin-top: 20px; max-width: 26em; font-size: clamp(17px, 1.4vw, 19px); color: rgba(236, 234, 241, .86); }
+/* El iPhone (.iphone, en estilos.css), por su alto: 428 × 900 puntos */
+.paso-movil {
+  --alto: min(72svh, 660px); height: var(--alto); width: calc(var(--alto) * 428 / 900);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 40px 80px -24px rgba(0, 0, 0, .85), 0 18px 36px -18px rgba(0, 0, 0, .6);
+}
+.recorrido-barra { display: none; }
+
+@media (max-width: 760px) {
+  .paso { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 24px; }
+  .paso-texto { justify-self: center; }
+  .paso-texto p { margin-inline: auto; }
+  .paso-movil { --alto: min(56svh, 560px); }
+}
+
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Un alto de pantalla de scroll por paso; mientras dura, el marco (con el mármol)
+       se queda fijo y sólo se mueve la tira */
+    .recorrido { height: calc(var(--pasos) * 100svh); view-timeline: --recorrido; background: var(--marmol-negro); }
+    .recorrido-marco {
+      position: sticky; top: 0; height: 100svh; overflow: clip;
+      container-type: inline-size; /* cqw: el ancho del marco, sin la barra de scroll */
+      background: var(--sombra-texto), url("../img/marmol-negro.webp") center / cover var(--marmol-negro);
+    }
+    .recorrido-pista {
+      display: flex; height: 100%; width: calc(var(--pasos) * 100cqw);
+      animation: desliza linear both;
+      animation-timeline: --recorrido; animation-range: contain 0% contain 100%;
+    }
+    .paso {
+      flex: 0 0 100cqw; height: 100%; max-width: none; margin: 0;
+      padding-block: 0; padding-inline: max(var(--margen), (100cqw - var(--ancho)) / 2);
+    }
+    /* Móvil: texto y móvil juntos en el centro, con sitio arriba para cerrar y abajo para la barra */
+    @media (max-width: 760px) {
+      .paso { align-content: center; padding-block: 88px 64px; }
+      .paso-movil { --alto: min(52svh, 520px); }
+    }
+    /* Cada paso se anima mientras pasa por el centro: del anterior al siguiente.
+       En el primero y el último el tramo empieza o acaba fuera, así llegan enteros. */
+    .paso-movil, .paso-texto {
+      animation-timing-function: linear; animation-fill-mode: both;
+      animation-timeline: --recorrido;
+      animation-range:
+        contain calc((var(--i) - 1) / (var(--pasos) - 1) * 100%)
+        contain calc((var(--i) + 1) / (var(--pasos) - 1) * 100%);
+    }
+    .paso-movil { animation-name: paso-movil; }
+    .paso-texto { animation-name: paso-texto; }
+
+    .recorrido-barra {
+      display: block; position: absolute; left: 50%; translate: -50% 0;
+      bottom: max(28px, env(safe-area-inset-bottom));
+      width: min(240px, 50cqw); height: 2px; border-radius: 2px; overflow: hidden;
+      background: rgba(236, 234, 241, .16);
+    }
+    .recorrido-barra span {
+      display: block; height: 100%; background: var(--oro); transform-origin: left;
+      animation: llena linear both;
+      animation-timeline: --recorrido; animation-range: contain 0% contain 100%;
+    }
+  }
+}
+@keyframes desliza { to { translate: calc(-100% + 100cqw) 0; } }
+/* Los de los lados, más pequeños y girados, pero sin apagarse del todo: muy
+   transparentes parecían desactivados */
+@keyframes paso-movil {
+  0%   { opacity: .7; scale: .8; rotate: 8deg; }
+  50%  { opacity: 1;  scale: 1;  rotate: 0deg; }
+  100% { opacity: .7; scale: .8; rotate: -8deg; }
+}
+/* El texto corre más que el móvil: entra por la derecha y sale por la izquierda */
+@keyframes paso-texto {
+  0%   { opacity: 0; translate: 18cqw 0; }
+  50%  { opacity: 1; translate: 0 0; }
+  100% { opacity: 0; translate: -18cqw 0; }
+}
+@keyframes llena { from { scale: 0 1; } }
+
+/* ── El final ─────────────────────────────────────────────
+   Sobre negro con las vetas de oro sueltas, como el reverso del mármol */
+.rutinas-fin {
+  display: grid; justify-items: center; text-align: center;
+  padding: clamp(96px, 12vw, 152px) var(--margen) clamp(96px, 12vw, 152px);
+  background:
+    radial-gradient(closest-side, rgba(12, 12, 14, .9), rgba(12, 12, 14, .45)), /* el texto, en calma */
+    url("../img/vetas-oro.webp") center / cover var(--marmol-negro);
+}
+.rutinas-fin .rutinas-sello { margin-top: 0; font-size: clamp(20px, 2.4vw, 26px); }
+.rutinas-fin .rutinas-sello img { height: 96px; width: auto; }
+.rutinas-fin-texto { margin-top: 24px; max-width: 30em; font-size: 18px; text-wrap: balance; color: rgba(236, 234, 241, .86); }
+.rutinas-fin .tiendas { justify-content: center; }
+.rutinas-volver {
+  margin-top: 40px; font-size: 15px; color: var(--niebla);
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(174, 181, 211, .4);
+}
+.rutinas-volver:hover { color: var(--oro); }
