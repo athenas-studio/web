@@ -1,6 +1,8 @@
 // Athenas Studio · athena-s.net
 //
-// Medición con PostHog (UE), el SDK entero (posthog-js), con dos modos según las cookies:
+// Medición con PostHog (UE), el SDK entero (posthog-js), con dos modos según las cookies.
+// Va por e.athena-s.net, el proxy de PostHog (Cloudflare; 3/12): eu.i.posthog.com lo tapan
+// los bloqueadores de anuncios. Sirve también array.js. La ubicación sale igual que directo.
 //
 // - Sin decidir o rechazadas: persistence "memory", nada guardado en el navegador. Cada
 //   página abierta es un visitante anónimo nuevo (no se le sigue de una página a otra).
@@ -18,7 +20,7 @@
 // En local no se manda nada salvo con ?prueba en la dirección (y entonces lleva prueba: true).
 
 const POSTHOG = {
-  host: "https://eu.i.posthog.com",
+  host: "https://e.athena-s.net", // el proxy; sin él, https://eu.i.posthog.com
   clave: "phc_x3E34hAhXrRQwdxhRRgyLstk4AHzLnYSDcjSgZsJet3v", // la pública del proyecto de Rutinas
 };
 const PUBLICADA = /(^|\.)athena-s\.net$/.test(location.hostname);
@@ -43,12 +45,13 @@ function enviar(evento, propiedades = {}, opciones) {
 
 if (PUBLICADA || PRUEBA) {
   const script = document.createElement("script");
-  script.src = "https://eu-assets.i.posthog.com/static/array.js";
+  script.src = `${POSTHOG.host}/static/array.js`;
   script.async = true;
   script.crossOrigin = "anonymous";
   script.addEventListener("load", () => {
     window.posthog.init(POSTHOG.clave, {
       api_host: POSTHOG.host,
+      ui_host: "https://eu.posthog.com", // con proxy, los enlaces a PostHog (barra de herramientas) van aquí
       defaults: "2026-08-30",
       persistence: cookies === "si" ? "localStorage+cookie" : "memory",
       person_profiles: "never",          // nunca se identifica a nadie: sin perfiles de persona

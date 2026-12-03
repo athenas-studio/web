@@ -10,7 +10,7 @@
 // En local no se manda nada salvo con ?prueba.
 
 const POSTHOG = {
-  host: "https://eu.i.posthog.com",
+  host: "https://e.athena-s.net", // el proxy de PostHog, como web.js
   clave: "phc_x3E34hAhXrRQwdxhRRgyLstk4AHzLnYSDcjSgZsJet3v", // la pública de Rutinas
 };
 const PUBLICADA = /(^|\.)athena-s\.net$/.test(location.hostname);
